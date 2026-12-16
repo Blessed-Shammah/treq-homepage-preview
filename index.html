@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>TREQ Homepage Preview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="assets/img/favicon.png" rel="icon" sizes="32x32" type="image/png"/><link href="assets/css/tokens.css" rel="stylesheet"/><link href="assets/css/app.css" rel="stylesheet"/><link href="assets/css/text-contrast.css" rel="stylesheet"/><link href="assets/css/typography.css" rel="stylesheet"/><link href="assets/css/treq-home.css" rel="stylesheet"/><style>
+    :root {
+        --brand-primary: #2563eb;
+        --brand-secondary: #0f172a;
+    }
+    body {
+        font-family: 'Manrope', sans-serif;
+        background-color: #ffffff;
+        color:rgb(var(--treq-ink-rgb, 0 0 0));
+        padding-top: 80px;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    /* Selection highlight */
+    ::selection {
+        background: rgba(37, 99, 235, 0.15);
+        color:rgb(var(--treq-ink-rgb, 0 0 0));
+    }
+    /* Global focus ring for keyboard accessibility */
+    :focus-visible {
+        outline: 2px solid var(--brand-primary, #2563eb);
+        outline-offset: 2px;
+    }
+    /* Smooth universal transitions on interactive elements */
+    a, button, [role="button"] {
+        transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease, opacity 200ms ease;
+    }
+    /* Image loading skeleton */
+    img[loading="lazy"] {
+        background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+    @keyframes shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+    img[loading="lazy"][src] {
+        animation: none;
+        background: transparent;
+    }
+    .heading-font { font-family: 'Manrope', sans-serif; }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* New ticker animation */
+    @keyframes ticker-new {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .ticker-track-new {
+        display: flex;
+        width: max-content;
+        animation: ticker-new 30s linear infinite;
+    }
+    .ticker-track-new:hover { animation-play-state: paused; }
+
+    .glass-nav {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    #site-header {
+        transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease;
+    }
+    .site-header-inner {
+        max-width: 1760px;
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: clamp(12px, 1.5vw, 28px);
+    }
+    .site-header-links {
+        min-width: 0;
+        display: flex;
+        justify-content: space-evenly;
+        gap: 12px;
+        white-space: nowrap;
+    }
+    .site-header-link-group { display: contents; }
+    #site-header .nav-ai-search {
+        color: #2563eb;
+        font-weight: 800;
+        text-shadow: 0 0 12px rgba(37, 99, 235, .32), 0 0 24px rgba(37, 99, 235, .18);
+    }
+    #site-header .nav-ai-search:hover { color: #1d4ed8; }
+    #nav-actions { justify-self: end; }
+    @media (max-width: 1599px) { .nav-cart-label { display: none; } }
+    #auth-slot > a { white-space: nowrap; }
+    #mobile-menu-btn { display: none; }
+    #mobile-menu { max-height: calc(100dvh - 80px); overflow-y: auto; }
+    @media (min-width: 1024px) and (max-width: 1279px) {
+        .site-header-inner { padding-inline: 20px; column-gap: 16px; }
+        .site-header-links { font-size: 12px; gap: 8px; }
+        #nav-actions { gap: 8px; }
+        #auth-slot > a { padding-inline: 14px; }
+    }
+    @media (max-width: 1023px) {
+        .site-header-inner { grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 20px; }
+        .site-header-links { display: none !important; }
+        #mobile-menu-btn { display: flex !important; }
+        #mobile-menu:not(.hidden) { display: block !important; }
+    }
+    @media (max-width: 768px) {
+        .site-header-inner { grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 12px; }
+        #auth-slot { display: none !important; }
+        #mobile-menu { max-height: calc(100dvh - 72px); }
+    }
+    #site-header.site-header--hidden {
+        transform: translateY(-110%);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .treq-logo-frame {
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        background: transparent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        padding: 0;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.1);
+    }
+    .treq-logo-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+    }
+    .site-page-hero {
+        padding-top: clamp(3.5rem, 6vw, 5rem) !important;
+    }
+    .photo-hero-copy h1,
+    .photo-hero-copy h2,
+    .photo-hero-copy h3,
+    .photo-hero-copy p,
+    .photo-hero-copy span:not(.no-text-shadow) {
+        text-shadow: 0 2px 4px rgba(2, 6, 23, 0.95), 0 10px 32px rgba(2, 6, 23, 0.8);
+    }
+    .photo-hero-copy .no-text-shadow,
+    .photo-hero-copy .no-text-shadow * { text-shadow: none; }
+
+    .product-card-glow {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .product-card-glow:hover {
+        box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.1);
+        transform: translateY(-5px);
+    }
+
+    /* Curtain Reveal Layout (BANDAM effect) */
+    #site-content {
+        position: relative;
+        z-index: 10;
+        background-color: var(--paper-bg, #ffffff);
+        min-height: 100vh;
+        transition: margin-bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #site-content.has-curtain {
+        box-shadow: 0 35px 60px -15px rgba(15, 23, 42, 0.35);
+    }
+    #main-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 0;
+        pointer-events: auto;
+    }
+
+    /* Global mobile overrides */
+    @media (max-width: 768px) {
+        body { padding-top: 72px; }
+        .site-header-inner { height: 72px; }
+        .treq-logo-frame { width: 40px; height: 40px; }
+        .site-page-hero { padding-top: 3rem !important; }
+        #chat-fab-wrap { bottom: 16px !important; right: 24px !important; }
+        #chat-fab { width: 44px !important; height: 44px !important; }
+        #chat-fab svg { width: 20px !important; height: 20px !important; }
+        #chat-fab > div { width: 12px !important; height: 12px !important; border-width: 2px !important; }
+        #chat-popup { width: 290px !important; }
+    }
+</style><link href="assets/css/utilities.css" rel="stylesheet"/></head>
+<body class="antialiased treq-home-page"><a class="sr-only th-skip" href="#main-content">Skip to main content</a><nav class="fixed top-0 w-full z-50 glass-nav" id="site-header">
+<div class="site-header-inner mx-auto px-6 h-20">
+<!-- Logo -->
+<a aria-label="TREQ home" class="th-brand" href="./">
+<span class="treq-logo-frame"> <img alt="TREQ" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" src="assets/img/logo.png"/>
+<div class="w-full h-full bg-blue-600 rounded-full items-center justify-center" style="display:none">
+<span class="text-white font-bold text-xl leading-none">T</span>
+</div>
+</span><span aria-hidden="true" class="th-brand-word">TREQ</span> </a>
+<!-- Desktop nav -->
+<div aria-label="Primary navigation" class="site-header-links items-center text-sm font-semibold">
+<div class="site-header-link-group">
+<a class="transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-slate-500 hover:text-blue-600" href="https://treq.cloud/buyers" id="nav-link-buyers">Buyers</a>
+<a class="transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-slate-500 hover:text-blue-600" href="https://treq.cloud/exporter" id="nav-link-exporters">Exporters</a>
+<a class="transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-slate-500 hover:text-blue-600" href="https://treq.cloud/deal-room" id="nav-link-deal-room">Deal Room</a>
+<a class="transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-slate-500 hover:text-blue-600" href="https://treq.cloud/associations">Associations</a>
+</div>
+<a class="nav-ai-search transition-colors flex items-center gap-1.5 relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-slate-500 hover:text-blue-600" href="https://treq.cloud/search">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+                    AI Search
+                </a>
+<div class="site-header-link-group">
+<a class="transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-slate-500 hover:text-blue-600" href="https://treq.cloud/products">Products</a>
+<a class="transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-slate-500 hover:text-blue-600" href="https://treq.cloud/services">Services</a>
+<a class="transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-slate-500 hover:text-blue-600" href="https://treq.cloud/events">Exhibitions</a>
+<a class="transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full text-slate-500 hover:text-blue-600" href="https://treq.cloud/contact">Contact</a>
+</div>
+</div>
+<div class="flex items-center gap-3" id="nav-actions">
+<!-- RFQ Cart link -->
+
+<!-- Desktop auth — server-rendered from the session so there is no
+                 flash of the signed-out state on refresh; assets/js/app.js's
+                 fetch only rebuilds this if the fetched identity doesn't match
+                 data-auth-uid (stale/expired session, or genuinely logged out
+                 client-side only), not on every normal page load. -->
+<div class="hidden md:flex items-center gap-3" id="auth-slot">
+<a class="bg-blue-600 text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-blue-700 active:scale-95 transition-all shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30" href="https://treq.cloud/auth?view=signin">Get Started</a>
+</div>
+<!-- Mobile hamburger -->
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-xl hover:bg-slate-100 transition-colors gap-1.5" id="mobile-menu-btn">
+<span class="block w-5 h-0.5 bg-slate-700 transition-all" id="ham-1"></span>
+<span class="block w-5 h-0.5 bg-slate-700 transition-all" id="ham-2"></span>
+<span class="block w-5 h-0.5 bg-slate-700 transition-all" id="ham-3"></span>
+</button>
+</div>
+</div>
+<!-- Mobile menu drawer -->
+<div class="md:hidden hidden bg-white border-t border-slate-100 shadow-xl px-6 py-6 space-y-1" id="mobile-menu">
+<a class="nav-ai-search flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/search">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+            AI Search
+        </a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/buyers" id="mob-nav-link-buyers">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Buyers
+        </a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/exporter" id="mob-nav-link-exporters">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Exporters
+        </a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/deal-room" id="mob-nav-link-deal-room">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+            Deal Room
+        </a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/associations">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+            Associations
+        </a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/products">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Products
+        </a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/services">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Services
+        </a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/events">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Exhibitions
+        </a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/subscription">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Upgrade
+        </a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:text-blue-600 hover:bg-slate-50" href="https://treq.cloud/contact">
+<svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-18 8h18a2 2 0 002-2V8a2 2 0 00-2-2H3a2 2 0 00-2 2v6a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Contact
+        </a>
+<div class="pt-4 border-t border-slate-100 flex flex-col gap-2">
+<a class="block text-center text-sm font-bold text-white bg-blue-600 py-3 rounded-xl hover:bg-blue-700 transition-colors" href="https://treq.cloud/auth?view=signin">Get Started</a>
+</div>
+</div>
+</nav><div id="site-content"><main class="treq-home" id="main-content" tabindex="-1">
+<section aria-labelledby="trade-title" class="tp-hero" data-product-hero="">
+<div class="th-shell tp-hero-grid">
+<div class="tp-hero-copy">
+<h1 id="trade-title">Find buyers<br/>and suppliers<span>.</span></h1>
+<form action="https://treq.cloud/search" aria-label="TREQ AI Search" class="tp-search" method="get" role="search">
+<svg aria-hidden="true" class="" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg> <label class="sr-only" for="home-search">Product, company or market</label>
+<input id="home-search" name="q" placeholder="Product or company" required="" type="search"/>
+<button aria-label="Search with TREQ AI" type="submit">Search <span aria-hidden="true">↗</span></button>
+</form>
+<div aria-label="Directories" class="tp-directory-links">
+<a href="https://treq.cloud/buyers">Buyers <span aria-hidden="true">↗</span></a>
+<a href="https://treq.cloud/exporter">Exporters <span aria-hidden="true">↗</span></a>
+<a href="https://treq.cloud/products">Products <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<div class="tp-examples">
+<h2 id="product-examples-title">Start with a product</h2>
+<ul aria-labelledby="product-examples-title">
+<li class="tp-example-textiles">
+<a data-product-example="Find buyers of cotton textiles" href="https://treq.cloud/search?q=Find+buyers+of+cotton+textiles">
+<div class="tp-example-image th-pan">
+<img alt="" data-home-pan="" fetchpriority="high" height="600" src="assets/img/home-sector-textiles.webp" width="900"/>
+</div>
+<span>Textiles<b aria-hidden="true">↗</b></span>
+</a>
+</li>
+<li class="tp-example-machinery">
+<a data-product-example="Find industrial machinery suppliers in India" href="https://treq.cloud/search?q=Find+industrial+machinery+suppliers+in+India">
+<div class="tp-example-image th-pan">
+<img alt="" data-home-pan="" height="600" src="assets/img/home-sector-machinery.webp" width="900"/>
+</div>
+<span>Machinery<b aria-hidden="true">↗</b></span>
+</a>
+</li>
+<li class="tp-example-agriculture">
+<a data-product-example="Find Indian suppliers of food and agricultural products" href="https://treq.cloud/search?q=Find+Indian+suppliers+of+food+and+agricultural+products">
+<div class="tp-example-image th-pan">
+<img alt="" data-home-pan="" height="600" src="assets/img/home-sector-agriculture.webp" width="900"/>
+</div>
+<span>Food &amp; agriculture<b aria-hidden="true">↗</b></span>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-label="TREQ trade network" class="th-network">
+<div class="th-shell th-network-inner">
+<dl>
+<div><dt>Exporters</dt><dd>14,000+</dd></div>
+<div><dt>Countries served</dt><dd>100+</dd></div>
+<div><dt>Trade associations</dt><dd>200+</dd></div>
+<div><dt>High-growth sectors</dt><dd>12</dd></div>
+</dl>
+<div class="th-network-links">
+<a href="https://treq.cloud/myspace.php?tab=find">SmartConnect ↗</a>
+<a href="https://treq.cloud/hosted-buyer">International buyer delegations ↗</a>
+<a href="https://gtaindia.org/">Global Trade Alliance ↗</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="trade-sectors-title" class="th-industries" id="trade-sectors">
+<div class="th-shell th-section">
+<div class="th-section-head">
+<h2 id="trade-sectors-title">Browse by sector</h2>
+<a class="th-link" href="https://treq.cloud/products">All products <span aria-hidden="true">↗</span></a>
+</div>
+<div class="tp-sector-grid" data-sector-book="">
+<details class="th-sector tp-sector-machinery" name="trade-sectors">
+<summary>
+<span class="tp-sector-image th-pan">
+<img alt="" data-home-pan="" height="600" loading="lazy" src="assets/img/home-sector-machinery.webp" width="900"/>
+</span>
+<span class="tp-sector-label">Machinery<span aria-hidden="true" class="th-sector-toggle"></span></span>
+</summary>
+<div class="th-sector-copy">
+<h3>Industrial Machinery &amp; Engineering</h3>
+<p class="tp-sector-proof">4,200+ Verified Suppliers</p>
+<a class="th-link" href="https://treq.cloud/search?q=Industrial+Machinery">Find suppliers <span aria-hidden="true">↗</span></a>
+<details class="th-specs">
+<summary>Capabilities &amp; sourcing details</summary>
+<p>Connect with verified manufacturers of precision CNC machinery, automated plant assembly lines, industrial tooling, and heavy hydraulic systems built to global ISO/CE standards.</p>
+<ul>
+<li>Precision CNC Machining &amp; Multi-Axis Lathes</li>
+<li>Automated Factory Production &amp; Packaging Lines</li>
+<li>Heavy Hydraulic Pumps, Valves &amp; Compressors</li>
+<li>ISO 9001 / CE Certified Plant Tooling &amp; Dies</li>
+</ul>
+<dl>
+<div><dt>Verified Suppliers</dt><dd>4,200+</dd></div>
+<div><dt>Major Hubs</dt><dd>Gujarat, MH, TN</dd></div>
+<div><dt>Avg RFQ Response</dt><dd>&lt; 24 Hours</dd></div>
+<div><dt>Compliance</dt><dd>ISO / CE / RoHS</dd></div>
+</dl>
+</details>
+</div>
+</details>
+<details class="th-sector tp-sector-textiles" name="trade-sectors">
+<summary>
+<span class="tp-sector-image th-pan">
+<img alt="" data-home-pan="" height="600" loading="lazy" src="assets/img/home-sector-textiles.webp" width="900"/>
+</span>
+<span class="tp-sector-label">Textiles<span aria-hidden="true" class="th-sector-toggle"></span></span>
+</summary>
+<div class="th-sector-copy">
+<h3>Sustainable Textiles &amp; Apparel</h3>
+<p class="tp-sector-proof">6,800+ Export Mills</p>
+<a class="th-link" href="https://treq.cloud/search?q=Textiles+and+Garments">Find suppliers <span aria-hidden="true">↗</span></a>
+<details class="th-specs">
+<summary>Capabilities &amp; sourcing details</summary>
+<p>Direct procurement from certified textile mills producing GOTS-certified organic cotton, performance technical fabrics, sustainable apparel, and high-capacity garment manufacturing.</p>
+<ul>
+<li>GOTS Certified Organic &amp; Regenerative Cotton</li>
+<li>High-Capacity Garment &amp; Knitwear Manufacturing</li>
+<li>Performance Technical &amp; Flame-Retardant Fabrics</li>
+<li>Zero-Discharge Eco Dyeing &amp; Fabric Finishing</li>
+</ul>
+<dl>
+<div><dt>Export Capacity</dt><dd>45M Metres/Mo</dd></div>
+<div><dt>Major Hubs</dt><dd>Tirupur, Surat, Noida</dd></div>
+<div><dt>Min Order Qty</dt><dd>Tiered Flexible</dd></div>
+<div><dt>Certifications</dt><dd>OEKO-TEX / GOTS</dd></div>
+</dl>
+</details>
+</div>
+</details>
+<details class="th-sector tp-sector-electronics" name="trade-sectors">
+<summary>
+<span class="tp-sector-image th-pan">
+<img alt="" data-home-pan="" height="600" loading="lazy" src="assets/img/home-sector-electronics.webp" width="900"/>
+</span>
+<span class="tp-sector-label">Electronics<span aria-hidden="true" class="th-sector-toggle"></span></span>
+</summary>
+<div class="th-sector-copy">
+<h3>Smart Electronics &amp; Hardware</h3>
+<p class="tp-sector-proof">2,900+ Hardware Plants</p>
+<a class="th-link" href="https://treq.cloud/search?q=Electronics+and+Hardware">Find suppliers <span aria-hidden="true">↗</span></a>
+<details class="th-specs">
+<summary>Capabilities &amp; sourcing details</summary>
+<p>Procure cutting-edge IoT hardware, multi-layer PCB assemblies, consumer electronics, and telecom infrastructure components from audited EMS manufacturers.</p>
+<ul>
+<li>Multi-Layer High-Density Interconnect PCBs</li>
+<li>Industrial IoT Edge Gateways &amp; Sensor Nodes</li>
+<li>Turnkey Electronics Manufacturing Services (EMS)</li>
+<li>RoHS &amp; FCC Compliant Automated Quality Testing</li>
+</ul>
+<dl>
+<div><dt>EMS Facilities</dt><dd>Tier-1 Certified</dd></div>
+<div><dt>Major Hubs</dt><dd>Bengaluru, Noida, Chennai</dd></div>
+<div><dt>Throughput</dt><dd>High-Speed SMT</dd></div>
+<div><dt>Standards</dt><dd>IPC-A-610 Class 3</dd></div>
+</dl>
+</details>
+</div>
+</details>
+<details class="th-sector tp-sector-pharma" name="trade-sectors">
+<summary>
+<span class="tp-sector-image th-pan">
+<img alt="" data-home-pan="" height="600" loading="lazy" src="assets/img/home-sector-pharma.webp" width="900"/>
+</span>
+<span class="tp-sector-label">Healthcare<span aria-hidden="true" class="th-sector-toggle"></span></span>
+</summary>
+<div class="th-sector-copy">
+<h3>Pharmaceuticals &amp; Healthcare</h3>
+<p class="tp-sector-proof">3,500+ Certified Labs</p>
+<a class="th-link" href="https://treq.cloud/search?q=Pharmaceuticals">Find suppliers <span aria-hidden="true">↗</span></a>
+<details class="th-specs">
+<summary>Capabilities &amp; sourcing details</summary>
+<p>Global sourcing of Active Pharmaceutical Ingredients (APIs), finished formulations, generic medicines, and hospital-grade surgical consumables with full regulatory dossier support.</p>
+<ul>
+<li>Active Pharmaceutical Ingredients (APIs) &amp; Intermediates</li>
+<li>Finished Dosage Generic Formulations &amp; Biosimilars</li>
+<li>Precision Surgical Instruments &amp; Disposable Consumables</li>
+<li>Full CTD / eCTD Regulatory Dossier Support</li>
+</ul>
+<dl>
+<div><dt>Quality Standard</dt><dd>WHO-GMP / USFDA</dd></div>
+<div><dt>Major Hubs</dt><dd>Hyderabad, Mumbai, Baddi</dd></div>
+<div><dt>Cold Chain</dt><dd>Validated 2°C - 8°C</dd></div>
+<div><dt>Documentation</dt><dd>COA &amp; DMF Included</dd></div>
+</dl>
+</details>
+</div>
+</details>
+<details class="th-sector tp-sector-energy" name="trade-sectors">
+<summary>
+<span class="tp-sector-image th-pan">
+<img alt="" data-home-pan="" height="600" loading="lazy" src="assets/img/home-sector-energy.webp" width="900"/>
+</span>
+<span class="tp-sector-label">Clean energy<span aria-hidden="true" class="th-sector-toggle"></span></span>
+</summary>
+<div class="th-sector-copy">
+<h3>Renewable Energy &amp; Clean Tech</h3>
+<p class="tp-sector-proof">1,800+ CleanTech Plants</p>
+<a class="th-link" href="https://treq.cloud/search?q=Renewable+Energy">Find suppliers <span aria-hidden="true">↗</span></a>
+<details class="th-specs">
+<summary>Capabilities &amp; sourcing details</summary>
+<p>Procure solar photovoltaic modules, lithium storage systems, EV charging hardware, and wind sub-assemblies engineered for utility and commercial grid-scale installations.</p>
+<ul>
+<li>High-Efficiency Bifacial Mono-PERC Solar Modules</li>
+<li>Modular Lithium Iron Phosphate (LiFePO4) Battery Packs</li>
+<li>Commercial EV Fast-Charging Station Hardware</li>
+<li>IEC 61215 &amp; UL 1703 Certified Solar Components</li>
+</ul>
+<dl>
+<div><dt>Annual Output</dt><dd>12+ GW Combined</dd></div>
+<div><dt>Major Hubs</dt><dd>Rajasthan, Gujarat, TN</dd></div>
+<div><dt>Warranty</dt><dd>25-Year Performance</dd></div>
+<div><dt>Testing</dt><dd>TÜV Rheinland Audited</dd></div>
+</dl>
+</details>
+</div>
+</details>
+<details class="th-sector tp-sector-agriculture" name="trade-sectors">
+<summary>
+<span class="tp-sector-image th-pan">
+<img alt="" data-home-pan="" height="600" loading="lazy" src="assets/img/home-sector-agriculture.webp" width="900"/>
+</span>
+<span class="tp-sector-label">Food &amp; agriculture<span aria-hidden="true" class="th-sector-toggle"></span></span>
+</summary>
+<div class="th-sector-copy">
+<h3>Agri-Commodities &amp; Superfoods</h3>
+<p class="tp-sector-proof">5,400+ Farmer Alliances</p>
+<a class="th-link" href="https://treq.cloud/search?q=Agriculture+and+Superfoods">Find suppliers <span aria-hidden="true">↗</span></a>
+<details class="th-specs">
+<summary>Capabilities &amp; sourcing details</summary>
+<p>Direct supply chains for organic superfoods, non-GMO grains, cold-pressed specialty oils, and single-origin spices with farm-level traceability and sanitary export clearance.</p>
+<ul>
+<li>Single-Origin Organic Spices &amp; Essential Extracts</li>
+<li>Non-GMO Premium Basmati &amp; Ancient Super Grains</li>
+<li>Cold-Pressed Botanical &amp; Specialty Edible Oils</li>
+<li>Phytosanitary &amp; HACCP Certified Vacuum Packaging</li>
+</ul>
+<dl>
+<div><dt>Traceability</dt><dd>Batch QR Linked</dd></div>
+<div><dt>Major Hubs</dt><dd>Kerala, Punjab, AP</dd></div>
+<div><dt>Packaging</dt><dd>Food Grade Barrier</dd></div>
+<div><dt>Certifications</dt><dd>USDA Organic / ISO 22000</dd></div>
+</dl>
+</details>
+</div>
+</details>
+</div>
+</div>
+</section>
+<section aria-labelledby="trade-ai-title" class="th-ai" id="trade-ai">
+<div aria-hidden="true" class="th-ai-backdrop"></div>
+<div class="th-shell th-ai-grid">
+<div>
+<h2 id="trade-ai-title">See TREQ AI<br/> in action</h2>
+<a class="th-example" href="https://treq.cloud/search?q=Find+buyers+of+cotton+towels+in+the+USA">
+<svg aria-hidden="true" class="" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><span>Find buyers of cotton towels in the USA</span><b aria-hidden="true">↗</b>
+</a>
+<div class="th-front-links">
+<a href="https://treq.cloud/search">Try TREQ AI <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<div class="th-demo-frame">
+<video aria-label="TREQ AI trade intelligence demonstration" controls="" height="1920" playsinline="" poster="assets/img/home-ai-demo.webp" preload="none" width="1080">
+<source src="assets/video/treq-promo-vertical.mp4" type="video/mp4"/>
+<a href="https://treq.cloud/search">Open TREQ AI Search</a>
+</video>
+<noscript><a href="assets/video/treq-promo-vertical.mp4">Watch the TREQ AI demo</a></noscript>
+</div>
+</div>
+</section>
+<section aria-labelledby="trade-work-title" class="th-shell th-section th-work" id="how-treq-works">
+<div class="th-section-head">
+<h2 id="trade-work-title">More ways to trade</h2>
+<a class="th-link" href="https://treq.cloud/services">All services <span aria-hidden="true">↗</span></a>
+</div>
+<ul class="tp-trade-tools">
+<li><a href="https://treq.cloud/hosted-buyer"><span class="tp-tool-image th-pan"><img alt="" data-home-pan="" height="768" loading="lazy" src="assets/img/providers_hero_banner.jpg" width="1376"/></span><strong>Invite buyers to your factory <b aria-hidden="true">↗</b></strong></a></li>
+<li><a href="https://treq.cloud/buyers"><span class="tp-tool-image th-pan"><img alt="" data-home-pan="" height="692" loading="lazy" src="assets/img/home-trade-buyers.webp" width="1240"/></span><strong>Connect with buyers <b aria-hidden="true">↗</b></strong></a></li>
+<li><a href="https://treq.cloud/search"><span class="tp-tool-image th-pan"><img alt="" data-home-pan="" height="600" loading="lazy" src="assets/img/treq-ai-bg.webp" width="900"/></span><strong>Search with TREQ AI <b aria-hidden="true">↗</b></strong></a></li>
+</ul>
+</section>
+<section aria-labelledby="trade-events-title" class="th-shell th-section th-events" id="trade-events">
+<div class="th-section-head">
+<h2 id="trade-events-title">Trade events</h2>
+<a class="th-link" href="https://treq.cloud/events">Full calendar <span aria-hidden="true">↗</span></a>
+</div>
+<div class="th-event-grid">
+<figure class="th-event-photo th-pan">
+<img alt="Business meetings at a trade exhibition" data-home-pan="" height="692" loading="lazy" src="assets/img/home-trade-meetings.webp" width="1240"/>
+</figure>
+<div class="th-event-feed">
+<a class="th-event-row" href="https://treq.cloud/event?slug=buyer-seller-meet-2026">
+<time aria-hidden="true" datetime="2026-12-17"><strong>17</strong><small>Dec</small></time>
+<span><strong>Buyer–Seller Meet 2026</strong><small>17 Dec 2026 · Hotel Radisson, Greater Noida, Uttar Pradesh</small></span>
+<b aria-hidden="true">↗</b>
+</a>
+<a class="th-event-row" href="https://treq.cloud/event?slug=india-australia-textile-connect-2027">
+<time aria-hidden="true" datetime="2027-02-03"><strong>3</strong><small>Feb</small></time>
+<span><strong>India–Australia Textile Connect 2027</strong><small>3–4 Feb 2027 · Oakwood Premier Melbourne, Australia</small></span>
+<b aria-hidden="true">↗</b>
+</a>
+<a class="th-event-row" href="https://treq.cloud/event?slug=bharat-tex-2027">
+<time aria-hidden="true" datetime="2027-02-17"><strong>17</strong><small>Feb</small></time>
+<span><strong>Bharat Tex 2027</strong><small>17–20 Feb 2027 · Bharat Mandapam, New Delhi, India</small></span>
+<b aria-hidden="true">↗</b>
+</a>
+<a class="th-event-row" href="https://treq.cloud/event?slug=global-trade-india-expo-2027">
+<time aria-hidden="true" datetime="2027-03-18"><strong>18</strong><small>Mar</small></time>
+<span><strong>Global Trade India Expo 2027</strong><small>18–20 Mar 2027 · Indore, Madhya Pradesh, India</small></span>
+<b aria-hidden="true">↗</b>
+</a>
+<div class="th-event-actions">
+<a class="th-button" href="https://treq.cloud/booth">Book a booth ↗</a>
+<a class="th-link" href="https://treq.cloud/hosted-buyer">Hosted Buyer Program ↗</a>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="bulletin-title" class="th-bulletin th-shell">
+<div class="th-bulletin-head"><h2 id="bulletin-title">TREQ highlights</h2><a class="th-link" href="https://treq.cloud/events">Exhibitions <span aria-hidden="true">↗</span></a></div>
+<div class="th-highlights">
+<section aria-label="TREQ highlights (desktop)" aria-roledescription="carousel" class="trade-request-hero trade-request-hero--web" data-home-hero-carousel="">
+<div class="trade-request-hero__viewport">
+<div class="trade-request-hero__track" data-hero-track="">
+<div aria-hidden="false" aria-label="1 of 6" aria-roledescription="slide" class="trade-request-hero__slide" data-hero-slide="" role="group">
+<img alt="TREQ highlight 1" class="trade-request-hero__image" decoding="async" loading="lazy" src="assets/banners/69065844-997f-11f1-8807-9f5ced900b86.jpg"/>
+</div>
+<div aria-hidden="true" aria-label="2 of 6" aria-roledescription="slide" class="trade-request-hero__slide" data-hero-slide="" role="group">
+<img alt="TREQ highlight 2" class="trade-request-hero__image" decoding="async" loading="lazy" src="assets/banners/6f14c822-997f-11f1-8807-9f5ced900b86.jpg"/>
+</div>
+<div aria-hidden="true" aria-label="3 of 6" aria-roledescription="slide" class="trade-request-hero__slide" data-hero-slide="" role="group">
+<img alt="TREQ highlight 3" class="trade-request-hero__image" decoding="async" loading="lazy" src="assets/banners/75cba581-997f-11f1-8807-9f5ced900b86.jpg"/>
+</div>
+<div aria-hidden="true" aria-label="4 of 6" aria-roledescription="slide" class="trade-request-hero__slide" data-hero-slide="" role="group">
+<img alt="TREQ highlight 4" class="trade-request-hero__image" decoding="async" loading="lazy" src="assets/banners/23a941ce-9a10-11f1-8807-9f5ced900b86.png"/>
+</div>
+<div aria-hidden="true" aria-label="5 of 6" aria-roledescription="slide" class="trade-request-hero__slide" data-hero-slide="" role="group">
+<img alt="TREQ highlight 5" class="trade-request-hero__image" decoding="async" loading="lazy" src="assets/banners/28511c3a-9a10-11f1-8807-9f5ced900b86.png"/>
+</div>
+<div aria-hidden="true" aria-label="6 of 6" aria-roledescription="slide" class="trade-request-hero__slide" data-hero-slide="" role="group">
+<img alt="TREQ highlight 6" class="trade-request-hero__image" decoding="async" loading="lazy" src="assets/banners/2c549ace-9a10-11f1-8807-9f5ced900b86.png"/>
+</div>
+</div>
+</div>
+<div class="trade-request-hero__controls" data-hero-controls="" hidden="">
+<button class="trade-request-hero__toggle" data-hero-toggle="" hidden="" type="button">Pause highlights</button>
+<div class="trade-request-hero__stepper">
+<span class="trade-request-hero__count" data-hero-count="">1 / 6</span>
+<button aria-label="Previous slide" class="trade-request-hero__nav" data-hero-prev="" type="button"><span aria-hidden="true">←</span></button>
+<button aria-label="Next slide" class="trade-request-hero__nav" data-hero-next="" type="button"><span aria-hidden="true">→</span></button>
+</div>
+</div>
+</section>
+<section aria-label="TREQ highlights (mobile)" aria-roledescription="carousel" class="trade-request-hero trade-request-hero--mobile" data-home-hero-carousel="">
+<div class="trade-request-hero__viewport">
+<div class="trade-request-hero__track" data-hero-track="">
+<div aria-hidden="false" aria-label="1 of 3" aria-roledescription="slide" class="trade-request-hero__slide" data-hero-slide="" role="group">
+<img alt="TREQ highlight 1" class="trade-request-hero__image" decoding="async" loading="lazy" src="assets/banners/552e5a4f-9779-11f1-8807-9f5ced900b86.jpg"/>
+</div>
+<div aria-hidden="true" aria-label="2 of 3" aria-roledescription="slide" class="trade-request-hero__slide" data-hero-slide="" role="group">
+<img alt="TREQ highlight 2" class="trade-request-hero__image" decoding="async" loading="lazy" src="assets/banners/5a178dd3-9779-11f1-8807-9f5ced900b86.jpg"/>
+</div>
+<div aria-hidden="true" aria-label="3 of 3" aria-roledescription="slide" class="trade-request-hero__slide" data-hero-slide="" role="group">
+<img alt="TREQ highlight 3" class="trade-request-hero__image" decoding="async" loading="lazy" src="assets/banners/5e5b7b13-9779-11f1-8807-9f5ced900b86.jpg"/>
+</div>
+</div>
+</div>
+<div class="trade-request-hero__controls" data-hero-controls="" hidden="">
+<button class="trade-request-hero__toggle" data-hero-toggle="" hidden="" type="button">Pause highlights</button>
+<div class="trade-request-hero__stepper">
+<span class="trade-request-hero__count" data-hero-count="">1 / 3</span>
+<button aria-label="Previous slide" class="trade-request-hero__nav" data-hero-prev="" type="button"><span aria-hidden="true">←</span></button>
+<button aria-label="Next slide" class="trade-request-hero__nav" data-hero-next="" type="button"><span aria-hidden="true">→</span></button>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section aria-labelledby="trade-join-title" class="th-join">
+<div class="th-shell th-join-grid">
+<h2 id="trade-join-title">Join TREQ</h2>
+<div class="th-join-actions">
+<a class="th-button" href="https://treq.cloud/auth?view=signup&amp;role=exporter">Apply as exporter ↗</a>
+<a class="th-button th-button-outline" href="https://treq.cloud/auth?view=signup&amp;role=buyer">Register as buyer ↗</a>
+</div>
+</div>
+</section>
+</main></div><footer class="relative w-full bg-white border-t border-slate-100 overflow-hidden pointer-events-auto" id="main-footer">
+<!-- Background Watermark & Ambience (BANDAM effect) -->
+<div aria-hidden="true" class="absolute inset-0 pointer-events-none opacity-[0.03] flex items-center justify-center overflow-hidden select-none">
+<span class="text-[160px] sm:text-[240px] md:text-[340px] font-black text-slate-900 tracking-widest select-none">TREQ</span>
+</div>
+<div aria-hidden="true" class="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Top Accent Line Indicator -->
+<div class="w-full h-1 bg-gradient-to-r from-transparent via-blue-600/30 to-transparent"></div>
+<div class="max-w-7xl mx-auto px-6 pt-8 sm:pt-10 md:pt-14 pb-6 sm:pb-8 md:pb-10 relative z-10">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 md:gap-12 mb-6 md:mb-10">
+<!-- Brand Column -->
+<div class="col-span-2 md:col-span-1">
+<div class="flex items-center gap-3 mb-4 md:mb-6">
+<a aria-label="TREQ home" class="treq-logo-frame" href="./"><img alt="TREQ" src="assets/img/logo.png"/></a>
+<span aria-hidden="true" class="th-footer-brand">Trade Request</span> </div>
+<p class="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-sm">
+                    TREQ (Trade Request) — The Global B2B Trade Request Platform. Connecting verified buyers with international manufacturers and trade partners worldwide.
+                </p>
+</div>
+<!-- Buyers Column -->
+<div class="col-span-1">
+<h5 class="font-bold text-slate-900 text-xs sm:text-sm uppercase tracking-wider mb-3 md:mb-5">Buyers</h5>
+<ul class="space-y-2 sm:space-y-3 text-slate-500 text-xs sm:text-sm">
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/search">AI Supplier Search</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/products">Supplier Catalogues</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/events">Upcoming Exhibitions</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/providers?cat=hosted-buyer">Global Factory Tours</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/services">Supplier Due Diligence</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/services">Services for Buyers</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/providers">Freight Forwarders</a></li>
+</ul>
+</div>
+<!-- Exporters Column -->
+<div class="col-span-1">
+<h5 class="font-bold text-slate-900 text-xs sm:text-sm uppercase tracking-wider mb-3 md:mb-5">Exporters</h5>
+<ul class="space-y-2 sm:space-y-3 text-slate-500 text-xs sm:text-sm">
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/search">AI Buyer Search</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/myspace">Trade Requests</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/booth">Book a Booth</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/providers?cat=hosted-buyer">Invite Buyer to Factory</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/services">Buyer Due Diligence</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/services">Services for Exporters</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/services">Compliances</a></li>
+</ul>
+</div>
+<!-- Alliance Column & App Badges (compact 2-col on mobile) -->
+<div class="col-span-2 md:col-span-1 grid grid-cols-2 md:grid-cols-1 gap-6 md:gap-0">
+<div>
+<h5 class="font-bold text-slate-900 text-xs sm:text-sm uppercase tracking-wider mb-2.5 md:mb-5">Alliance</h5>
+<ul class="space-y-2 sm:space-y-3 text-slate-500 text-xs sm:text-sm">
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/about">About TREQ</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/contact">Contact Support</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/help">FAQs</a></li>
+<li><a class="hover:text-blue-600 transition-all hover:translate-x-0.5" href="https://treq.cloud/auth?view=signup&amp;role=buyer">Register as Buyer</a></li>
+</ul>
+</div>
+<div class="md:mt-8">
+<p class="text-xs font-semibold text-slate-700 mb-2">Download App</p>
+<div class="flex flex-col sm:flex-row md:flex-row items-start sm:items-center gap-2" style="margin-left: -4px;">
+<a class="inline-block transition-transform hover:scale-105" href="https://play.google.com/store/apps" rel="noopener" target="_blank">
+<img alt="Get it on Google Play" class="h-8 sm:h-9 object-contain" loading="lazy" src="assets/img/home-google-play.svg"/>
+</a>
+<a class="inline-block transition-transform hover:scale-105" href="https://apps.apple.com/us/app/trade-request/id6760929024" rel="noopener" target="_blank">
+<img alt="Download on the App Store" class="h-8 sm:h-9 object-contain" loading="lazy" src="assets/img/home-app-store.svg"/>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="pt-4 sm:pt-6 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] sm:text-xs text-slate-400 uppercase tracking-widest font-bold">
+<p>© 2026 TREQ (Trade Request)</p>
+<div class="flex gap-6 sm:gap-8">
+<a class="hover:text-blue-600 transition-colors" href="https://treq.cloud/privacy">Privacy Policy</a>
+<a class="hover:text-blue-600 transition-colors" href="https://treq.cloud/terms">Terms of Service</a>
+<a class="hover:text-blue-600 transition-colors" href="https://treq.cloud/cookies">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer><script defer="" src="assets/js/preview-nav.js"></script><script defer="" src="assets/js/treq-home.js"></script></body>
+</html>
